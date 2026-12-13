@@ -16,16 +16,24 @@ export class XHatasi extends Error {
   }
 }
 
-export const xHazirMi = () => Boolean(process.env.X_CLIENT_ID)
+// Vercel'e yapıştırılırken araya giren boşluk/satır sonu, X'in istemciyi tanımamasına yol açar
+const ortam = (ad: string) => (process.env[ad] || '').trim()
+const istemciId = () => ortam('X_CLIENT_ID')
+const istemciSirri = () => ortam('X_CLIENT_SECRET')
+export const istemciOzeti = () => {
+  const id = istemciId()
+  return id ? `${id.slice(0, 6)}…${id.slice(-4)} (${id.length} karakter)` : ''
+}
+export const xHazirMi = () => Boolean(istemciId())
 
 export const geriDonusAdresi = () =>
-  `${(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/+$/, '')}/api/x/geri-donus`
+  `${(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').trim().replace(/\/+$/, '')}/api/x/geri-donus`
 
 export function yetkiAdresi(state: string, challenge: string) {
   const u = new URL(YETKI())
   u.search = new URLSearchParams({
     response_type: 'code',
-    client_id: process.env.X_CLIENT_ID || '',
+    client_id: istemciId(),
     redirect_uri: geriDonusAdresi(),
     scope: KAPSAMLAR.join(' '),
     state,
@@ -39,14 +47,14 @@ type Jeton = { access_token: string; refresh_token?: string; expires_in?: number
 
 async function jetonIstegi(govde: Record<string, string>): Promise<Jeton> {
   const basliklar: Record<string, string> = { 'Content-Type': 'application/x-www-form-urlencoded' }
-  if (process.env.X_CLIENT_SECRET) {
+  if (istemciSirri()) {
     basliklar.Authorization =
-      'Basic ' + Buffer.from(`${process.env.X_CLIENT_ID}:${process.env.X_CLIENT_SECRET}`).toString('base64')
+      'Basic ' + Buffer.from(`${istemciId()}:${istemciSirri()}`).toString('base64')
   }
   const r = await fetch(`${API()}/2/oauth2/token`, {
     method: 'POST',
     headers: basliklar,
-    body: new URLSearchParams({ client_id: process.env.X_CLIENT_ID || '', ...govde }).toString(),
+    body: new URLSearchParams({ client_id: istemciId(), ...govde }).toString(),
     cache: 'no-store',
   })
   const j = (await r.json().catch(() => ({}))) as Jeton & { error?: string; error_description?: string }

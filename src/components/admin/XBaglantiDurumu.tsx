@@ -8,6 +8,7 @@ type Durum = {
   baglanmaTarihi: string | null
   ayarli: boolean
   geriDonus: string
+  istemci?: string
   yonetici: boolean
 }
 
@@ -102,6 +103,7 @@ export function XBaglantiDurumu() {
             X hesabını bağla
           </a>
           <p className="ad-x__metin">Geri dönüş adresi (X uygulamasında aynı olmalı): {d.geriDonus}</p>
+          {d.istemci ? <p className="ad-x__metin">Kullanılan OAuth 2.0 Client ID: {d.istemci}</p> : null}
         </>
       ) : (
         <p className="ad-x__metin">X hesabını yalnızca yönetici bağlayabilir.</p>

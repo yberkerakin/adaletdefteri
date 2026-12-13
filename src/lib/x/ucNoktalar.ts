@@ -11,6 +11,7 @@ import {
   baglantiyiKes,
   benKimim,
   geriDonusAdresi,
+  istemciOzeti,
   koduJetonaCevir,
   makaleYayimla,
   XHatasi,
@@ -85,7 +86,7 @@ export const xUcNoktalari: Endpoint[] = [
     handler: async (req) => {
       if (!req.user) return hata('Giriş yapın', 401)
       const d = await baglantiDurumu(req.payload)
-      return Response.json({ ...d, ayarli: xHazirMi(), geriDonus: geriDonusAdresi(), yonetici: rolu(req.user) === 'yonetici' })
+      return Response.json({ ...d, ayarli: xHazirMi(), geriDonus: geriDonusAdresi(), istemci: istemciOzeti(), yonetici: rolu(req.user) === 'yonetici' })
     },
   },
   {
