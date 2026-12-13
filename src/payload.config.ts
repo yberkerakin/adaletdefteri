@@ -1,34 +1,64 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { tr } from '@payloadcms/translations/languages/tr'
 import path from 'path'
 import { buildConfig } from 'payload'
-import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { fileURLToPath } from 'url'
 
-import { Users } from './collections/Users'
-import { Media } from './collections/Media'
+import { Hafiza } from './collections/Hafiza.barrel'
+import { Kaynaklar, Kitaplar, Sayfalar } from './collections/Kaynaklar'
+import { Kullanicilar } from './collections/Kullanicilar'
+import { Kurumlar } from './collections/Kurumlar'
+import { Medya } from './collections/Medya'
+import { Rehberler } from './collections/Rehberler'
+import { Yazilar } from './collections/Yazilar'
+import { SiteAyarlari } from './globals/SiteAyarlari'
+import { zenginMetin } from './lib/editor'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
-    user: Users.slug,
-    importMap: {
-      baseDir: path.resolve(dirname),
+    user: Kullanicilar.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+    dateFormat: 'd MMMM yyyy',
+    theme: 'light',
+    avatar: 'default',
+    meta: {
+      titleSuffix: ' — Adalet Defteri Paneli',
+      description: 'Adalet Defteri yönetim paneli',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+    },
+    components: {
+      graphics: {
+        Logo: '/components/admin/Marka#Logo',
+        Icon: '/components/admin/Marka#Ikon',
+      },
+      beforeDashboard: ['/components/admin/Pano#Pano'],
     },
   },
-  collections: [Users, Media],
-  editor: lexicalEditor(),
+  i18n: {
+    supportedLanguages: { tr },
+    fallbackLanguage: 'tr',
+  },
+  collections: [Yazilar, Sayfalar, Rehberler, Kurumlar, ...Hafiza, Kitaplar, Kaynaklar, Medya, Kullanicilar],
+  globals: [SiteAyarlari],
+  editor: zenginMetin,
   secret: process.env.PAYLOAD_SECRET || '',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || '',
-    },
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    migrationDir: path.resolve(dirname, 'migrations'),
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { medya: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+    }),
+  ],
 })

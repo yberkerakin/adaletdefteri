@@ -63,43 +63,80 @@ export type SupportedTimezones =
 
 export interface Config {
   auth: {
-    users: UserAuthOperations;
+    kullanicilar: KullanicilarAuthOperations;
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
+    yazilar: Yazilar;
+    sayfalar: Sayfalar;
+    rehberler: Rehberler;
+    kurumlar: Kurumlar;
+    kisiler: Kisiler;
+    davalar: Davalar;
+    'mahpusluk-donemleri': MahpuslukDonemleri;
+    kitaplar: Kitaplar;
+    kaynaklar: Kaynaklar;
+    medya: Medya;
+    kullanicilar: Kullanicilar;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    kurumlar: {
+      tekilKurumlar: 'kurumlar';
+    };
+    kisiler: {
+      donemler: 'mahpusluk-donemleri';
+    };
+  };
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
+    yazilar: YazilarSelect<false> | YazilarSelect<true>;
+    sayfalar: SayfalarSelect<false> | SayfalarSelect<true>;
+    rehberler: RehberlerSelect<false> | RehberlerSelect<true>;
+    kurumlar: KurumlarSelect<false> | KurumlarSelect<true>;
+    kisiler: KisilerSelect<false> | KisilerSelect<true>;
+    davalar: DavalarSelect<false> | DavalarSelect<true>;
+    'mahpusluk-donemleri': MahpuslukDonemleriSelect<false> | MahpuslukDonemleriSelect<true>;
+    kitaplar: KitaplarSelect<false> | KitaplarSelect<true>;
+    kaynaklar: KaynaklarSelect<false> | KaynaklarSelect<true>;
+    medya: MedyaSelect<false> | MedyaSelect<true>;
+    kullanicilar: KullanicilarSelect<false> | KullanicilarSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-ayarlari': SiteAyarlari;
+  };
+  globalsSelect: {
+    'site-ayarlari': SiteAyarlariSelect<false> | SiteAyarlariSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User;
+  user: Kullanicilar;
   jobs: {
-    tasks: unknown;
+    tasks: {
+      schedulePublish: TaskSchedulePublish;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
-export interface UserAuthOperations {
+export interface KullanicilarAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -118,11 +155,435 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Günlükler (Dışarıda Kalanlar), denemeler, hikâyeler ve manifesto. Yazıp “Taslak kaydet” deyin; hazır olunca “Yayımla”.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "yazilar".
  */
-export interface User {
-  id: string;
+export interface Yazilar {
+  id: number;
+  baslik: string;
+  /**
+   * Ana sayfada ve paylaşımlarda görünen 1–2 cümle.
+   */
+  ozet?: string | null;
+  /**
+   * Doğal üslubunuzla yazın. “+” menüsünden Rehbere köprü, Çekme alıntı, Aile deneyimi veya Bilgi notu ekleyebilirsiniz.
+   */
+  icerik?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Boş bırakılırsa sitenin özgün temsilî illüstrasyonu kullanılır.
+   */
+  kapak?: (number | null) | Medya;
+  ilgiliRehberler?: (number | Rehberler)[] | null;
+  ilgiliKurumlar?: (number | Kurumlar)[] | null;
+  ilgiliKitaplar?: (number | Kitaplar)[] | null;
+  /**
+   * Bu içerikte dayanılan resmî sayfa, mevzuat, karar veya yayınlar. Listede yoksa “Yeni ekle” ile oluşturun.
+   */
+  kaynaklar?: (number | Kaynaklar)[] | null;
+  /**
+   * Ör. “Devam eden yargılama nedeniyle üçüncü kişilere ait bilgiler yayımlanmamıştır.”
+   */
+  editorNotu?: string | null;
+  /**
+   * Doğrulama ihtiyaçları, mahremiyet uyarıları, avukata sorulacaklar. Yalnızca panel kullanıcıları görür.
+   */
+  ozelNotlar?: string | null;
+  kontroller?: {
+    mahremiyet?: boolean | null;
+    kronoloji?: boolean | null;
+    hukuk?: boolean | null;
+  };
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  tur: 'gunluk' | 'deneme' | 'hikaye' | 'manifesto';
+  dizi?: string | null;
+  /**
+   * Ör. 1 → “Günlük 001”
+   */
+  sira?: number | null;
+  /**
+   * Ör. 42 → “42. gün”
+   */
+  gun?: number | null;
+  yayinTarihi: string;
+  okumaSuresi?: number | null;
+  yazar?: (number | null) | Kullanicilar;
+  /**
+   * İşaretli en yeni yazı ana sayfanın manşetinde görünür.
+   */
+  oneCikan?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Fotoğraf, illüstrasyon ve belge görselleri.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "medya".
+ */
+export interface Medya {
+  id: number;
+  /**
+   * Görme engelli okurlar için görseli bir cümleyle anlatın.
+   */
+  alt: string;
+  altyazi?: string | null;
+  /**
+   * Ör. “Arşiv fotoğrafı, X Kütüphanesi” veya “Özgün illüstrasyon”.
+   */
+  telif?: string | null;
+  /**
+   * İşaretlenirse sitede “Temsilî görsel” etiketiyle gösterilir (yayın ilkesi).
+   */
+  temsili?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    kucuk?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    orta?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    genis?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Pratik başvuru sayfaları. Kısa kontrol listesiyle başlar. Yayın kuralları açıksa hukukçu onayı olmadan yayımlanmaz.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rehberler".
+ */
+export interface Rehberler {
+  id: number;
+  /**
+   * Ör. AR-006
+   */
+  kod: string;
+  baslik: string;
+  /**
+   * Ör. “Yakınınızın gözaltına alındığını öğrendiğiniz ilk saatlerde okuyun.”
+   */
+  neZaman?: string | null;
+  /**
+   * Sürükleyerek sıralayabilirsiniz.
+   */
+  kontrolListesi?:
+    | {
+        madde: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Sayfada numaralı süreç şeması olarak gösterilir.
+   */
+  adimlar?:
+    | {
+        baslik: string;
+        aciklama?: string | null;
+        dayanak?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  icerik?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Resmî bilgiden ayrı, “Aile deneyimi” etiketiyle gösterilir.
+   */
+  aileDeneyimleri?:
+    | {
+        metin: string;
+        kaynakYazi?: (number | null) | Yazilar;
+        id?: string | null;
+      }[]
+    | null;
+  sikHatalar?:
+    | {
+        metin: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Mevzuat, resmî sayfalar ve kurum bağlantıları.
+   */
+  kaynaklar?: (number | Kaynaklar)[] | null;
+  ilgiliRehberler?: (number | Rehberler)[] | null;
+  ilgiliYazilar?: (number | Yazilar)[] | null;
+  hukukcuIncelemesi?: {
+    durum?: ('bekliyor' | 'duzeltme' | 'onaylandi') | null;
+    inceleyen?: string | null;
+    tarih?: string | null;
+    not?: string | null;
+  };
+  sonDogrulama?: string | null;
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  kategori:
+    | 'ilk-24-saat'
+    | 'gozalti-ve-tutuklama'
+    | 'avukat-ve-hukuki-surecler'
+    | 'ilk-hafta'
+    | 'cezaevi-ziyaretleri'
+    | 'telefon-egorus-mektup'
+    | 'kantin-para-esya'
+    | 'aile-hayati'
+    | 'dolandiricilik'
+    | 'tahliye-ve-sonrasi';
+  /**
+   * Kartlarda görünür.
+   */
+  ozet?: string | null;
+  okumaSuresi?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Resmî sayfalar, mevzuat, kararlar, akademik çalışmalar ve arşiv belgeleri. Diğer içeriklerden bağlanır.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kaynaklar".
+ */
+export interface Kaynaklar {
+  id: number;
+  baslik: string;
+  yayimlayan?: string | null;
+  tur?: ('resmi' | 'mevzuat' | 'karar' | 'akademik' | 'basin' | 'kitap' | 'arsiv' | 'stk') | null;
+  url?: string | null;
+  aciklama?: string | null;
+  belgeTarihi?: string | null;
+  erisimTarihi?: string | null;
+  belge?: (number | null) | Medya;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Kampüsler, tekil ceza infaz kurumları ve adliyeler. Kampüs ile tekil kurum ayrı kayıttır; bir kurumun uygulaması kampüse genellenmez.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kurumlar".
+ */
+export interface Kurumlar {
+  id: number;
+  ad: string;
+  /**
+   * Haritada ve listelerde. Ör. “Marmara (Silivri)”
+   */
+  kisaAd?: string | null;
+  il: string;
+  ilce?: string | null;
+  adres?: string | null;
+  /**
+   * Ör. 41.0731 — doğrulanmış koordinat girin
+   */
+  enlem?: number | null;
+  /**
+   * Ör. 28.2462
+   */
+  boylam?: number | null;
+  resmiSite?: string | null;
+  telefon?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  topluTasima?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  ozelArac?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  erisilebilirlik?: string | null;
+  /**
+   * Kuruma özgü görüş bilgileri ve gerekli belgeler.
+   */
+  ziyaret?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  ziyaretSaatleri?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  kantin?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  esya?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  telefonEgorus?: string | null;
+  /**
+   * Boş bırakılırsa sitede “Doğrulanacak” yazar.
+   */
+  mektup?: string | null;
+  /**
+   * Ulaşım, bekleme, yeme-içme, konaklama.
+   */
+  cevre?: string | null;
+  /**
+   * Tarihli kişisel gözlemler. Sitede “Resmî bilgi değildir” etiketiyle gösterilir. Yalnızca editör kontrolü işaretli olanlar yayımlanır.
+   */
+  aileDeneyimleri?:
+    | {
+        metin: string;
+        tarih?: string | null;
+        kaynakYazi?: (number | null) | Yazilar;
+        editorKontrolu?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Bu içerikte dayanılan resmî sayfa, mevzuat, karar veya yayınlar. Listede yoksa “Yeni ekle” ile oluşturun.
+   */
+  kaynaklar?: (number | Kaynaklar)[] | null;
+  dogrulama?: {
+    durum?: ('dogrulanmadi' | 'kismen' | 'dogrulandi') | null;
+    sonKontrol?: string | null;
+    tekrarKontrol?: string | null;
+  };
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  tur: 'kampus' | 'kurum' | 'adliye';
+  kampus?: (number | null) | Kurumlar;
+  tekilKurumlar?: {
+    docs?: (number | Kurumlar)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Ör. L Tipi Kapalı, Açık, Kadın kapalı
+   */
+  kurumTipi?: string | null;
+  oneCikan?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Okunan ve önerilen kitaplar. Alıntılar kaynak ve sayfa numarasıyla, kısa tutulur.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kitaplar".
+ */
+export interface Kitaplar {
+  id: number;
+  eser: string;
+  yazar: string;
+  /**
+   * Yayınevi, yıl, baskı
+   */
+  yayinBilgisi?: string | null;
+  durum?: ('oneri' | 'okunuyor' | 'okundu') | null;
+  okumaTarihi?: string | null;
+  neden?: string | null;
+  degerlendirme?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  ilgiliYazilar?: (number | Yazilar)[] | null;
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  kapak?: (number | null) | Medya;
+  kapakRengi?: ('bordo' | 'murekkep' | 'tas') | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Panele girebilen kişiler. Yönetici her şeyi yapar; Editör içerikleri düzenler ve yayımlar; Yazar yalnızca kendi yazılarını taslak olarak hazırlar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kullanicilar".
+ */
+export interface Kullanicilar {
+  id: number;
+  ad: string;
+  /**
+   * Yönetici: kullanıcılar dahil her şey. Editör: tüm içerikleri düzenler ve yayımlar. Yazar: kendi yazılarını taslak olarak hazırlar.
+   */
+  rol: 'yonetici' | 'editor' | 'yazar';
+  /**
+   * Ör. “Kurucu ve yayın yönetmeni”. Boşsa ad gösterilmez.
+   */
+  imza?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -141,33 +602,187 @@ export interface User {
       }[]
     | null;
   password?: string | null;
-  collection: 'users';
+  collection: 'kullanicilar';
 }
 /**
+ * Hakkımızda bölümü: Manifesto, Yayın ilkeleri, Düzeltme politikası, Gizlilik, İletişim.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "sayfalar".
  */
-export interface Media {
-  id: string;
-  alt: string;
+export interface Sayfalar {
+  id: number;
+  baslik: string;
+  spot?: string | null;
+  icerik?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  sira?: number | null;
   updatedAt: string;
   createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Türkiye’nin mahpusluk tarihi. Farklı görüşlerden kişilere aynı araştırma standardı uygulanır. Arşivde yer almak, görüşlerin desteklendiği anlamına gelmez.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kisiler".
+ */
+export interface Kisiler {
+  id: number;
+  ad: string;
+  /**
+   * Ör. “Düşünür, hekim ve yazar”
+   */
+  kisaTanim?: string | null;
+  /**
+   * Ör. 1902–1971
+   */
+  yasamAraligi?: string | null;
+  portre?: (number | null) | Medya;
+  biyografi?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  eserler?: string | null;
+  tahliyeSonrasi?: string | null;
+  /**
+   * Ör. “yaklaşık 22 yıl”. Verilen ceza değil, fiilen geçirilen süre.
+   */
+  toplamSure?: string | null;
+  sureKesinligi?: ('kesin' | 'yaklasik' | 'dogrulanacak') | null;
+  /**
+   * Dönemleri “Mahpusluk dönemleri” bölümünden ekleyin; burada otomatik listelenir.
+   */
+  donemler?: {
+    docs?: (number | MahpuslukDonemleri)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  davalar?: (number | Davalar)[] | null;
+  /**
+   * Yayın kuralları açıksa en az bir kaynak olmadan yayımlanamaz.
+   */
+  kaynaklar?: (number | Kaynaklar)[] | null;
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  oneCikan?: boolean | null;
+  /**
+   * Ör. “İki Ayrı Dünya, Aynı Dört Duvar”
+   */
+  dosya?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Her tutukluluk, hükümlülük, sürgün veya ev hapsi dönemi ayrı kayıttır. Belirsiz tarihler kesin sayı olarak girilmez.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mahpusluk-donemleri".
+ */
+export interface MahpuslukDonemleri {
+  id: number;
+  kisi: number | Kisiler;
+  statu: 'gozalti' | 'tutukluluk' | 'hukumluluk' | 'surgun' | 'ev-hapsi' | 'yurt-disi';
+  /**
+   * Ör. 1938 veya 03.1938
+   */
+  baslangic?: string | null;
+  bitis?: string | null;
+  kesinlik?: ('kesin' | 'yaklasik' | 'belirsiz') | null;
+  sureGun?: number | null;
+  yer?: string | null;
+  kurum?: (number | null) | Kurumlar;
+  dava?: (number | null) | Davalar;
+  /**
+   * Bu içerikte dayanılan resmî sayfa, mevzuat, karar veya yayınlar. Listede yoksa “Yeni ekle” ile oluşturun.
+   */
+  kaynaklar?: (number | Kaynaklar)[] | null;
+  etiket?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Hak ihlali kararı beraatle karıştırılmaz; hukuki sonuç açıkça seçilir.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "davalar".
+ */
+export interface Davalar {
+  id: number;
+  ad: string;
+  /**
+   * Ör. 1938–1950
+   */
+  tarihler?: string | null;
+  kisiler?: (number | Kisiler)[] | null;
+  suclamalar?: string | null;
+  hukukiSonuc?: ('suruyor' | 'mahkumiyet' | 'beraat' | 'dusme' | 'af' | 'hak-ihlali' | 'diger') | null;
+  aciklama?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Kararlar, belgeler ve birincil kaynaklar.
+   */
+  kaynaklar?: (number | Kaynaklar)[] | null;
+  /**
+   * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
+   */
+  slug?: string | null;
+  guncellik?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -181,23 +796,151 @@ export interface PayloadKv {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: number;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'schedulePublish';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'schedulePublish') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'yazilar';
+        value: number | Yazilar;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'sayfalar';
+        value: number | Sayfalar;
+      } | null)
+    | ({
+        relationTo: 'rehberler';
+        value: number | Rehberler;
+      } | null)
+    | ({
+        relationTo: 'kurumlar';
+        value: number | Kurumlar;
+      } | null)
+    | ({
+        relationTo: 'kisiler';
+        value: number | Kisiler;
+      } | null)
+    | ({
+        relationTo: 'davalar';
+        value: number | Davalar;
+      } | null)
+    | ({
+        relationTo: 'mahpusluk-donemleri';
+        value: number | MahpuslukDonemleri;
+      } | null)
+    | ({
+        relationTo: 'kitaplar';
+        value: number | Kitaplar;
+      } | null)
+    | ({
+        relationTo: 'kaynaklar';
+        value: number | Kaynaklar;
+      } | null)
+    | ({
+        relationTo: 'medya';
+        value: number | Medya;
+      } | null)
+    | ({
+        relationTo: 'kullanicilar';
+        value: number | Kullanicilar;
       } | null);
   globalSlug?: string | null;
   user: {
-    relationTo: 'users';
-    value: string | User;
+    relationTo: 'kullanicilar';
+    value: number | Kullanicilar;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +950,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
-    relationTo: 'users';
-    value: string | User;
+    relationTo: 'kullanicilar';
+    value: number | Kullanicilar;
   };
   key?: string | null;
   value?:
@@ -230,7 +973,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -238,9 +981,321 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "yazilar_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface YazilarSelect<T extends boolean = true> {
+  baslik?: T;
+  ozet?: T;
+  icerik?: T;
+  kapak?: T;
+  ilgiliRehberler?: T;
+  ilgiliKurumlar?: T;
+  ilgiliKitaplar?: T;
+  kaynaklar?: T;
+  editorNotu?: T;
+  ozelNotlar?: T;
+  kontroller?:
+    | T
+    | {
+        mahremiyet?: T;
+        kronoloji?: T;
+        hukuk?: T;
+      };
+  slug?: T;
+  tur?: T;
+  dizi?: T;
+  sira?: T;
+  gun?: T;
+  yayinTarihi?: T;
+  okumaSuresi?: T;
+  yazar?: T;
+  oneCikan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sayfalar_select".
+ */
+export interface SayfalarSelect<T extends boolean = true> {
+  baslik?: T;
+  spot?: T;
+  icerik?: T;
+  slug?: T;
+  sira?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rehberler_select".
+ */
+export interface RehberlerSelect<T extends boolean = true> {
+  kod?: T;
+  baslik?: T;
+  neZaman?: T;
+  kontrolListesi?:
+    | T
+    | {
+        madde?: T;
+        id?: T;
+      };
+  adimlar?:
+    | T
+    | {
+        baslik?: T;
+        aciklama?: T;
+        dayanak?: T;
+        id?: T;
+      };
+  icerik?: T;
+  aileDeneyimleri?:
+    | T
+    | {
+        metin?: T;
+        kaynakYazi?: T;
+        id?: T;
+      };
+  sikHatalar?:
+    | T
+    | {
+        metin?: T;
+        id?: T;
+      };
+  kaynaklar?: T;
+  ilgiliRehberler?: T;
+  ilgiliYazilar?: T;
+  hukukcuIncelemesi?:
+    | T
+    | {
+        durum?: T;
+        inceleyen?: T;
+        tarih?: T;
+        not?: T;
+      };
+  sonDogrulama?: T;
+  slug?: T;
+  kategori?: T;
+  ozet?: T;
+  okumaSuresi?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kurumlar_select".
+ */
+export interface KurumlarSelect<T extends boolean = true> {
+  ad?: T;
+  kisaAd?: T;
+  il?: T;
+  ilce?: T;
+  adres?: T;
+  enlem?: T;
+  boylam?: T;
+  resmiSite?: T;
+  telefon?: T;
+  topluTasima?: T;
+  ozelArac?: T;
+  erisilebilirlik?: T;
+  ziyaret?: T;
+  ziyaretSaatleri?: T;
+  kantin?: T;
+  esya?: T;
+  telefonEgorus?: T;
+  mektup?: T;
+  cevre?: T;
+  aileDeneyimleri?:
+    | T
+    | {
+        metin?: T;
+        tarih?: T;
+        kaynakYazi?: T;
+        editorKontrolu?: T;
+        id?: T;
+      };
+  kaynaklar?: T;
+  dogrulama?:
+    | T
+    | {
+        durum?: T;
+        sonKontrol?: T;
+        tekrarKontrol?: T;
+      };
+  slug?: T;
+  tur?: T;
+  kampus?: T;
+  tekilKurumlar?: T;
+  kurumTipi?: T;
+  oneCikan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kisiler_select".
+ */
+export interface KisilerSelect<T extends boolean = true> {
+  ad?: T;
+  kisaTanim?: T;
+  yasamAraligi?: T;
+  portre?: T;
+  biyografi?: T;
+  eserler?: T;
+  tahliyeSonrasi?: T;
+  toplamSure?: T;
+  sureKesinligi?: T;
+  donemler?: T;
+  davalar?: T;
+  kaynaklar?: T;
+  slug?: T;
+  oneCikan?: T;
+  dosya?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "davalar_select".
+ */
+export interface DavalarSelect<T extends boolean = true> {
+  ad?: T;
+  tarihler?: T;
+  kisiler?: T;
+  suclamalar?: T;
+  hukukiSonuc?: T;
+  aciklama?: T;
+  kaynaklar?: T;
+  slug?: T;
+  guncellik?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mahpusluk-donemleri_select".
+ */
+export interface MahpuslukDonemleriSelect<T extends boolean = true> {
+  kisi?: T;
+  statu?: T;
+  baslangic?: T;
+  bitis?: T;
+  kesinlik?: T;
+  sureGun?: T;
+  yer?: T;
+  kurum?: T;
+  dava?: T;
+  kaynaklar?: T;
+  etiket?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kitaplar_select".
+ */
+export interface KitaplarSelect<T extends boolean = true> {
+  eser?: T;
+  yazar?: T;
+  yayinBilgisi?: T;
+  durum?: T;
+  okumaTarihi?: T;
+  neden?: T;
+  degerlendirme?: T;
+  ilgiliYazilar?: T;
+  slug?: T;
+  kapak?: T;
+  kapakRengi?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kaynaklar_select".
+ */
+export interface KaynaklarSelect<T extends boolean = true> {
+  baslik?: T;
+  yayimlayan?: T;
+  tur?: T;
+  url?: T;
+  aciklama?: T;
+  belgeTarihi?: T;
+  erisimTarihi?: T;
+  belge?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "medya_select".
+ */
+export interface MedyaSelect<T extends boolean = true> {
+  alt?: T;
+  altyazi?: T;
+  telif?: T;
+  temsili?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        kucuk?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        orta?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        genis?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kullanicilar_select".
+ */
+export interface KullanicilarSelect<T extends boolean = true> {
+  ad?: T;
+  rol?: T;
+  imza?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -261,29 +1316,42 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
   key?: T;
   data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -318,6 +1386,57 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Ana sayfa metinleri ve yayın kuralları.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-ayarlari".
+ */
+export interface SiteAyarlari {
+  id: number;
+  slogan?: string | null;
+  ilkeAlintisi?: string | null;
+  altBilgiAlintisi?: string | null;
+  altBilgiMetni?: string | null;
+  bantBaslik?: string | null;
+  bantMetin?: string | null;
+  ilk24Rehber?: (number | null) | Rehberler;
+  hafizaBaslik?: string | null;
+  hafizaMetin?: string | null;
+  /**
+   * Yalnızca yönetici değiştirebilir.
+   */
+  yayinKurallari?: {
+    rehberHukukcuOnayi?: boolean | null;
+    kisiKaynakZorunlu?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-ayarlari_select".
+ */
+export interface SiteAyarlariSelect<T extends boolean = true> {
+  slogan?: T;
+  ilkeAlintisi?: T;
+  altBilgiAlintisi?: T;
+  altBilgiMetni?: T;
+  bantBaslik?: T;
+  bantMetin?: T;
+  ilk24Rehber?: T;
+  hafizaBaslik?: T;
+  hafizaMetin?: T;
+  yayinKurallari?:
+    | T
+    | {
+        rehberHukukcuOnayi?: T;
+        kisiKaynakZorunlu?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
@@ -326,6 +1445,76 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSchedulePublish".
+ */
+export interface TaskSchedulePublish {
+  input: {
+    type?: ('publish' | 'unpublish') | null;
+    locale?: string | null;
+    doc?: {
+      relationTo: 'yazilar';
+      value: number | Yazilar;
+    } | null;
+    global?: string | null;
+    user?: {
+      relationTo: 'kullanicilar';
+      value: number | Kullanicilar;
+    } | null;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RehberKoprusuBlok".
+ */
+export interface RehberKoprusuBlok {
+  rehber: number | Rehberler;
+  /**
+   * Günlükten çıkan pratik dersi bir iki cümleyle yazın.
+   */
+  metin?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'rehberKoprusu';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BilgiNotuBlok".
+ */
+export interface BilgiNotuBlok {
+  tur?: ('yayin' | 'editor' | 'uyari') | null;
+  baslik?: string | null;
+  metin: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'bilgiNotu';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AileDeneyimiBlok".
+ */
+export interface AileDeneyimiBlok {
+  /**
+   * Sitede “Aile deneyimi” etiketiyle, resmî bilgiden ayrı gösterilir.
+   */
+  metin: string;
+  kaynak?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aileDeneyimi';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CekmeAlintiBlok".
+ */
+export interface CekmeAlintiBlok {
+  metin: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cekmeAlinti';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

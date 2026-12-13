@@ -1,0 +1,140 @@
+/* Adalet Defteri — panel teması (tasarım sistemindeki kâğıt, mürekkep ve bordo) */
+
+html[data-theme='light'] {
+  --theme-bg: #f8f5ed;
+  --theme-input-bg: #fffdf8;
+  --theme-text: #242424;
+  --theme-elevation-0: #f8f5ed;
+  --theme-elevation-50: #f1ece2;
+  --theme-elevation-100: #e8e2d5;
+  --theme-elevation-150: #ded7c9;
+  --theme-elevation-200: #d2cabb;
+  --theme-elevation-250: #c5bdae;
+  --theme-elevation-300: #b6ae9f;
+  --theme-elevation-350: #a8a091;
+  --theme-elevation-400: #999183;
+  --theme-elevation-450: #8a8275;
+  --theme-elevation-500: #7b7468;
+  --theme-elevation-550: #6c665b;
+  --theme-elevation-600: #5e584f;
+  --theme-elevation-650: #504b43;
+  --theme-elevation-700: #433f38;
+  --theme-elevation-750: #38352f;
+  --theme-elevation-800: #2e2b27;
+  --theme-elevation-850: #292724;
+  --theme-elevation-900: #242424;
+  --theme-elevation-950: #1c1c1c;
+  --theme-elevation-1000: #141414;
+}
+
+.btn--style-primary {
+  --bg-color: #782e32;
+  --hover-bg: #5c2226;
+  --color: #f8f5ed;
+  --hover-color: #f8f5ed;
+}
+
+/* Logo */
+.ad-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ad-logo__ad {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  color: #242424;
+}
+.ad-logo__alt {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #782e32;
+  font-weight: 600;
+}
+
+/* Pano */
+.ad-pano {
+  margin-bottom: 40px;
+}
+.ad-pano__ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #242424;
+  margin-bottom: 24px;
+}
+.ad-pano__etiket {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #782e32;
+  font-weight: 600;
+}
+.ad-pano__baslik {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  margin: 6px 0 8px;
+}
+.ad-pano__metin {
+  margin: 0;
+  color: #655d54;
+  font-size: 15px;
+}
+.ad-pano__site {
+  white-space: nowrap;
+  color: #782e32;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ad-pano__izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.ad-pano__kart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: #fffdf8;
+  border: 1px solid #d8d0c1;
+  border-top: 3px solid #782e32;
+  text-decoration: none;
+  color: #242424;
+  transition: background 0.15s;
+}
+.ad-pano__kart:hover {
+  background: #f1e4e1;
+}
+.ad-pano__kart-baslik {
+  font-weight: 600;
+  font-size: 16px;
+}
+.ad-pano__kart-metin {
+  color: #655d54;
+  font-size: 13px;
+}
+.ad-pano__durum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.ad-pano__durum a {
+  color: #655d54;
+  text-decoration: none;
+}
+.ad-pano__durum strong {
+  color: #782e32;
+  font-size: 18px;
+  margin-right: 4px;
+}

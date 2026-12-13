@@ -1,67 +1,122 @@
-# Payload Blank Template
+# Adalet Defteri
 
-This template comes configured with the bare minimum to get started on anything you need.
+> Her hükmün üzerinde zamanın hükmü vardır.
 
-## Quick start
+Adalet Defteri'nin web sitesi ve yönetim paneli. Site, Figma'daki tasarım sistemiyle yapıldı (kâğıt, mürekkep, bordo; Cormorant Garamond, Source Serif 4, Source Sans 3). İçerikler **Payload CMS** paneliyle yönetilir.
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+- **Site:** `https://alanadiniz/`
+- **Yönetim paneli:** `https://alanadiniz/admin`
 
-## Quick Start - local setup
+---
 
-To spin up this template locally, follow these steps:
+## Panelde neler var?
 
-### Clone
+| Bölüm | Ne eklenir | Sitede nerede görünür |
+|---|---|---|
+| **Yazılar** | Günlükler (Dışarıda Kalanlar), denemeler, hikâyeler, manifesto | `/gunlukler`, `/dusunce`, ana sayfa manşeti |
+| **Aile Rehberi** | AR kodlu rehberler: kontrol listesi, adım adım süreç, aile deneyimi, sık hatalar, kaynaklar | `/aile-rehberi` |
+| **Cezaevi Atlası** | Kampüs, tekil ceza infaz kurumu, adliye; ziyaret, kantin, ulaşım, koordinat | `/atlas` (harita + kartlar) |
+| **Kişiler / Davalar / Mahpusluk dönemleri** | Hafıza arşivi | `/hafiza` |
+| **Kitaplık** | Kitap ve okuma notu | `/kaynaklar/kitaplik` |
+| **Kaynaklar ve Belgeler** | Resmî sayfa, mevzuat, karar; diğer içeriklerden bağlanır | İlgili sayfaların “Kaynaklar” bölümünde |
+| **Sabit sayfalar** | Manifesto, Yayın ilkeleri, Düzeltme politikası, Gizlilik, İletişim | `/hakkimizda/...` |
+| **Medya** | Fotoğraf, illüstrasyon (“Temsilî görsel” işaretlenebilir) | Kapak ve portrelerde |
+| **Site ayarları** | Slogan, ana sayfa metinleri, yayın kuralları | Tüm site |
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+### Yeni günlük eklemek
 
-### Development
+1. Panel → **Yeni günlük yaz**.
+2. Başlığı ve spotu yazın. Metni “Metin” sekmesine doğal üslubunuzla yazın (Word'den yapıştırabilirsiniz).
+3. Metnin içine **+** menüsünden şunları ekleyebilirsiniz: **Rehbere köprü**, **Çekme alıntı**, **Aile deneyimi**, **Bilgi notu**.
+4. Sağda **Günlük no** (ör. 2) ve **Kaçıncı gün** alanlarını doldurun.
+5. **Bağlantılar** sekmesinde geçen kurumları ve ilgili rehberleri seçin. Bunlar yazının yanında “Bu yazıda geçenler” olarak görünür.
+6. **Editoryal** sekmesinde özel notlarınızı yazın (sitede görünmez) ve yayın öncesi kontrol kutularını işaretleyin.
+7. Yazı otomatik olarak taslak kaydedilir. Sağ üstteki **önizleme** düğmesiyle sitede nasıl görüneceğine bakın, hazır olunca **Yayınla** deyin. Site birkaç saniye içinde güncellenir.
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+### Roller
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+- **Yönetici:** Her şey, kullanıcı ekleme ve yayın kuralları dahil.
+- **Editör:** Tüm içerikleri düzenler ve yayımlar.
+- **Yazar:** Yalnızca kendi yazılarını **taslak** olarak hazırlar; yayımlayamaz. Bir editör inceleyip yayımlar.
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+Panelde oluşturulan **ilk hesap otomatik olarak yönetici** olur. Yeni kişileri **Yönetim → Kullanıcılar** bölümünden eklersiniz.
 
-#### Docker (Optional)
+### Yayın kuralları (Site ayarları → Yayın kuralları)
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+Yayın ilkelerini panel kendisi uygular:
 
-To do so, follow these steps:
+- Aile Rehberi sayfaları, “Doğrulama” sekmesinde **hukukçu incelemesi: Onaylandı** yapılmadan yayımlanamaz.
+- Hafıza kişi kayıtları **en az bir kaynak** eklenmeden yayımlanamaz.
+- Ziyaretçiler taslakları ve “özel notları” hiçbir zaman göremez.
+- Aile deneyimleri, resmî bilgiden ayrı ve “Resmî bilgi değildir” etiketiyle gösterilir. Atlas'ta yalnızca “Editör kontrolünden geçti” işaretli deneyimler yayımlanır.
+- Boş bırakılan kurum bilgileri sitede “Doğrulanacak” olarak görünür. Haritada yalnızca koordinatı girilmiş kurumlar gösterilir.
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+Kuralları yalnızca yönetici kapatabilir.
 
-## How it works
+---
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+## Yayına alma (önerilen: Vercel + Neon)
 
-### Collections
+Bu kurulum küçük bir yayın için ücretsiz katmanlarla başlatılabilir. Fiyat ve limitleri kendi hesabınızda kontrol edin.
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+1. **Kodu GitHub'a yükleyin:**
+   ```bash
+   gh repo create adalet-defteri --private --source=. --push
+   ```
+2. **Veritabanı:** [neon.tech](https://neon.tech) üzerinde bir PostgreSQL veritabanı oluşturun ve bağlantı adresini kopyalayın.
+3. **Vercel:** [vercel.com](https://vercel.com) → *Add New Project* → GitHub deposunu seçin.
+   - **Build Command:** `pnpm build:vercel`. Bu komut önce veritabanı tablolarını kurar (migration), sonra siteyi derler.
+   - **Environment Variables:**
+     - `DATABASE_URL`: Neon bağlantı adresi
+     - `PAYLOAD_SECRET`: `openssl rand -hex 32` ile üretin
+     - `NEXT_PUBLIC_SERVER_URL`: ör. `https://adaletdefteri.org`
+4. **Görseller:** Vercel'de *Storage → Blob* oluşturup projeye bağlayın. `BLOB_READ_WRITE_TOKEN` otomatik eklenir ve yüklenen görseller orada saklanır.
+5. Yayına aldıktan sonra `https://alanadiniz/admin` adresine gidin ve **ilk (yönetici) hesabınızı oluşturun**.
+6. **Başlangıç içeriği (isteğe bağlı):** Bilgisayarınızda `.env` dosyasına Neon adresini yazıp `pnpm seed` çalıştırın.
+7. **Alan adı:** Vercel → *Settings → Domains* bölümünden `adaletdefteri.org` adresini bağlayın.
 
-- #### Users (Authentication)
+> Veritabanı şemasını değiştirirseniz (yeni alan, yeni koleksiyon) yayına almadan önce `pnpm payload migrate:create degisiklik-adi` komutunu çalıştırıp oluşan dosyayı da GitHub'a gönderin.
 
-  Users are auth-enabled collections that have access to the admin panel.
+---
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+## Bilgisayarda çalıştırma
 
-- #### Media
+```bash
+pnpm install
+cp .env.example .env          # değerleri doldurun
+docker compose up -d          # yerel PostgreSQL (veya kendi Postgres'iniz)
+pnpm dev                      # http://localhost:3000  ·  panel: /admin
+pnpm seed                     # isteğe bağlı başlangıç içeriği
+```
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+Node.js 22 veya üstü ve pnpm gerekir.
 
-### Docker
+## Başlangıç içeriği
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+`pnpm seed` komutu proje dokümanındaki ilk içerikleri yükler: Günlük 001, AR-001…AR-005, Metris / Marmara (Silivri) / Bakırköy Adliyesi kayıtları, “Neden Adalet Defteri?”, Hakkımızda sayfaları ve üç kitap. Bu içerikler hakkında bilmeniz gerekenler:
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+- **Rehberler:** Yayımlanmış olarak gelir ama sitede “Hukukçu kontrolü bekliyor” etiketi taşır. Kural açık olduğu için hukukçu onayı verilmeden yeniden yayımlanamaz.
+- **Kurumlar:** “Doğrulama bekliyor” durumunda, adres, telefon ve koordinat olmadan gelir. Resmî kaynaklardan kontrol edip doldurun.
+- **Hafıza kayıtları** (Hikmet Kıvılcımlı, Muhsin Yazıcıoğlu): Kaynak eklenene kadar **taslak** kalır.
+- **Günlük 001:** Özel notlarında yayın öncesi yapılacak kronoloji ve mahremiyet kontrolleri listelenir.
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+## Teknik yapı
 
-## Questions
+- Next.js 16 (App Router) + Payload CMS 3 (panel ve site aynı uygulamada)
+- PostgreSQL (`@payloadcms/db-postgres`), migration dosyaları `src/migrations/` altında
+- Zengin metin: Lexical editör ve özel bloklar (`src/lib/editor.ts`)
+- Harita: Leaflet + OpenStreetMap
+- Görseller: yerelde `media/` klasörü, Vercel'de Vercel Blob
+- Türkçe panel arayüzü; panel teması `src/app/(payload)/custom.scss` dosyasında
 
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+```
+src/
+├── collections/        İçerik türleri (Yazılar, Rehberler, Kurumlar, Hafıza, Kitaplık…)
+├── globals/            Site ayarları
+├── components/site/    Site bileşenleri (üst menü, kartlar, harita, zengin metin)
+├── components/admin/   Panel logosu ve karşılama ekranı
+├── app/(frontend)/     Site sayfaları
+├── app/(payload)/      Yönetim paneli
+├── seed/               Başlangıç içeriği
+└── migrations/         Veritabanı şeması
+```
