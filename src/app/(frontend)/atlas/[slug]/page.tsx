@@ -57,8 +57,12 @@ export default async function KurumSayfasi({ params }: Props) {
   const kaynaklar = nesneler<Kaynaklar>(k.kaynaklar)
   const deneyimler = (k.aileDeneyimleri || []).filter((d) => d.editorKontrolu)
   const koordinat = k.enlem && k.boylam
-  const sekmeler = ['Genel bakış', 'Ziyaret', 'Günlük işlemler', 'Ulaşım', 'Aile deneyimleri', 'Kaynaklar']
-  const sekmeId = ['genel', 'ziyaret', 'islemler', 'ulasim', 'deneyim', 'kaynaklar']
+  const tarihce = (k.tarihce || '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+  const sekmeler = ['Genel bakış', ...(tarihce.length ? ['Tarihçe'] : []), 'Ziyaret', 'Günlük işlemler', 'Ulaşım', 'Aile deneyimleri', 'Kaynaklar']
+  const sekmeId = ['genel', ...(tarihce.length ? ['tarihce'] : []), 'ziyaret', 'islemler', 'ulasim', 'deneyim', 'kaynaklar']
 
   return (
     <>
@@ -129,6 +133,29 @@ export default async function KurumSayfasi({ params }: Props) {
               <p className={`kucuk-metin${k.adres ? '' : ' ikincil italik'}`}>{k.adres || 'Adres: kurumun resmî sayfasından doğrulanacak'}</p>
             </section>
           </div>
+          {tarihce.length > 0 && (
+            <section id="tarihce" className="bilgi-blogu">
+              <div className="bilgi-blogu__bas">
+                <div>
+                  <p className="ust-etiket" style={{ fontSize: 11 }}>
+                    Hafıza
+                  </p>
+                  <h2 className="h3">Tarihçe</h2>
+                </div>
+                <Etiket>Kaynaklı</Etiket>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {tarihce.map((p, i) => (
+                  <p key={i} className="kucuk-metin" style={{ margin: 0 }}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+              <p className="kunye" style={{ fontSize: 13 }}>
+                Dayanılan kaynaklar sayfanın sonundaki “Kaynaklar” bölümündedir.
+              </p>
+            </section>
+          )}
           <div id="ziyaret">
             <Blok ust="Ziyaret" baslik="Açık ve kapalı görüş">
               <Satir ad="Görüş bilgileri" deger={k.ziyaret} />

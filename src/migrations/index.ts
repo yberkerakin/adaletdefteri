@@ -1,6 +1,7 @@
 import * as migration_20261213_095824_ilk_kurulum from './20261213_095824_ilk_kurulum';
 import * as migration_20261213_111512_notion_entegrasyonu from './20261213_111512_notion_entegrasyonu';
 import * as migration_20261213_163542_x_makale from './20261213_163542_x_makale';
+import * as migration_20261213_173508_kurum_tarihce from './20261213_173508_kurum_tarihce';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261213_163542_x_makale.up,
     down: migration_20261213_163542_x_makale.down,
-    name: '20261213_163542_x_makale'
+    name: '20261213_163542_x_makale',
+  },
+  {
+    up: migration_20261213_173508_kurum_tarihce.up,
+    down: migration_20261213_173508_kurum_tarihce.down,
+    name: '20261213_173508_kurum_tarihce'
   },
 ];

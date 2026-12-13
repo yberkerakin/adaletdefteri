@@ -107,6 +107,21 @@ export const Kurumlar: CollectionConfig = {
           ],
         },
         {
+          label: 'Tarihçe',
+          fields: [
+            {
+              name: 'tarihce',
+              label: 'Tarihçe ve hafıza',
+              type: 'textarea',
+              admin: {
+                rows: 14,
+                description:
+                  'Kurumun kuruluşu, dönüşümleri ve kamuoyuna mal olmuş olaylar. Her bilgi “Kaynaklar” sekmesindeki bir kaynağa dayanmalı. Paragrafları boş satırla ayırın.',
+              },
+            },
+          ],
+        },
+        {
           label: 'Aile deneyimleri',
           fields: [
             {

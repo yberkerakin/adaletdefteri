@@ -511,6 +511,10 @@ export interface Kurumlar {
    */
   cevre?: string | null;
   /**
+   * Kurumun kuruluşu, dönüşümleri ve kamuoyuna mal olmuş olaylar. Her bilgi “Kaynaklar” sekmesindeki bir kaynağa dayanmalı. Paragrafları boş satırla ayırın.
+   */
+  tarihce?: string | null;
+  /**
    * Tarihli kişisel gözlemler. Sitede “Resmî bilgi değildir” etiketiyle gösterilir. Yalnızca editör kontrolü işaretli olanlar yayımlanır.
    */
   aileDeneyimleri?:
@@ -1171,6 +1175,7 @@ export interface KurumlarSelect<T extends boolean = true> {
   telefonEgorus?: T;
   mektup?: T;
   cevre?: T;
+  tarihce?: T;
   aileDeneyimleri?:
     | T
     | {
