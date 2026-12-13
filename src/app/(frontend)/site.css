@@ -1523,10 +1523,15 @@ a.kaynak:hover strong {
   background: var(--kagit-koyu);
   overflow: hidden;
 }
-.illustrasyon svg {
+.illustrasyon svg,
+.illustrasyon img {
   display: block;
   width: 100%;
   height: auto;
+}
+.illustrasyon img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 .illustrasyon__etiket {
   position: absolute;
