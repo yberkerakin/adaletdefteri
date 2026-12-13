@@ -17,11 +17,26 @@ import { SiteAyarlari } from './globals/SiteAyarlari'
 import { zenginMetin } from './lib/editor'
 import { notionUcNoktalari } from './lib/notion/ucNoktalar'
 
+/**
+ * Çerezle giriş yapılmış panelden gelen POST isteklerini kabul edeceğimiz adresler.
+ * Vercel'in kendi alan adları da eklenir; böylece site hangi adresten açılırsa açılsın
+ * panelin “Notion’dan içe aktar” gibi işlemleri çalışır.
+ */
+const adres = (s?: string) => (s ? (s.startsWith('http') ? s : `https://${s}`).replace(/\/+$/, '') : '')
+const guvenilirAdresler = [
+  adres(process.env.NEXT_PUBLIC_SERVER_URL),
+  adres(process.env.VERCEL_PROJECT_PRODUCTION_URL),
+  adres(process.env.VERCEL_URL),
+  adres(process.env.VERCEL_BRANCH_URL),
+  'http://localhost:3000',
+].filter(Boolean)
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
+  serverURL: adres(process.env.NEXT_PUBLIC_SERVER_URL),
+  csrf: guvenilirAdresler,
   admin: {
     user: Kullanicilar.slug,
     importMap: { baseDir: path.resolve(dirname) },
