@@ -78,3 +78,9 @@ export const basHarfler = (ad: string) =>
     .slice(0, 2)
     .join('')
     .toLocaleUpperCase('tr')
+
+/** Zengin metin alanı gerçekten içerik taşıyor mu? */
+export function metinVarMi(rt: unknown): boolean {
+  const cocuklar = (rt as { root?: { children?: { type?: string; children?: unknown[] }[] } } | null)?.root?.children
+  return Boolean(cocuklar?.some((c) => (c.children && c.children.length > 0) || c.type === 'block' || c.type === 'horizontalrule'))
+}

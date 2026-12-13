@@ -4,6 +4,7 @@ import React from 'react'
 type Props = { payload: BasePayload; user?: TypedUser | null }
 
 const kisayollar = [
+  { etiket: 'Notion’dan içe aktar', aciklama: 'Notion’daki yeni yazıları önizle ve onayla', href: '/admin/notion' },
   { etiket: 'Yeni günlük yaz', aciklama: 'Dışarıda Kalanlar dizisine yeni sayfa', href: '/admin/collections/yazilar/create' },
   { etiket: 'Yeni rehber', aciklama: 'Aile Rehberi için kontrol listesi ve adımlar', href: '/admin/collections/rehberler/create' },
   { etiket: 'Kurum ekle', aciklama: 'Cezaevi Atlası’na kampüs, kurum veya adliye', href: '/admin/collections/kurumlar/create' },

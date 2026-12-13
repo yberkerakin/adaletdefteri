@@ -80,6 +80,29 @@ export const SiteAyarlari: GlobalConfig = {
           ],
         },
         {
+          label: 'Notion',
+          description:
+            'Panelin “Notion’dan içe aktar” ekranı bu sayfaların alt sayfalarını okur. Notion bağlantı anahtarı Vercel’de NOTION_TOKEN olarak girilir.',
+          fields: [
+            {
+              name: 'notion',
+              label: 'Notion kaynak sayfaları',
+              type: 'group',
+              fields: [
+                {
+                  name: 'gunlukler',
+                  label: 'Düzenlenmiş günlükler sayfası',
+                  type: 'text',
+                  defaultValue: '42fd5536765481708d4dc0db7bc1ea4c',
+                  admin: { description: 'Notion bağlantısı veya sayfa kimliği. Ham (özel) günlükler sayfasını buraya YAZMAYIN.' },
+                },
+                { name: 'rehberler', label: 'Aile Rehberi sayfası', type: 'text', defaultValue: '42fd5536765481938b9de48a1a5f32c3' },
+                { name: 'dusunce', label: 'Düşünce ve Denemeler sayfası', type: 'text', defaultValue: '42fd5536765481eaa40ff5c62ffdc452' },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Yayın kuralları',
           fields: [
             {

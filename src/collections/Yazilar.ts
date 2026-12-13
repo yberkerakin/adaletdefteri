@@ -6,6 +6,7 @@ import {
   kaynaklarAlani,
   kendiYazisiVeyaEditor,
   onizlemeAdresi,
+  notionAlanlari,
   slugAlani,
   yayindaVeyaGiris,
   yazarYayimlayamaz,
@@ -209,5 +210,6 @@ export const Yazilar: CollectionConfig = {
       type: 'checkbox',
       admin: { position: 'sidebar', description: 'İşaretli en yeni yazı ana sayfanın manşetinde görünür.' },
     },
+    ...notionAlanlari,
   ],
 }

@@ -26,7 +26,7 @@ export const Kurumlar: CollectionConfig = {
     group: 'Aile Rehberi ve Atlas',
     defaultColumns: ['ad', 'tur', 'il', 'dogrulama.durum', '_status'],
     description:
-      'Kampüsler, tekil ceza infaz kurumları ve adliyeler. Kampüs ile tekil kurum ayrı kayıttır; bir kurumun uygulaması kampüse genellenmez.',
+      'Kampüsler, tekil ceza infaz kurumları, adliyeler ve gözaltı yerleri (kolluk birimleri). Kampüs ile tekil kurum, gözaltı yeri ile cezaevi ayrı kayıttır; bir kurumun uygulaması diğerine genellenmez.',
     preview: onizlemeAdresi('kurumlar'),
     listSearchableFields: ['ad', 'il', 'ilce'],
   },
@@ -166,6 +166,7 @@ export const Kurumlar: CollectionConfig = {
         { label: 'Kampüs', value: 'kampus' },
         { label: 'Ceza infaz kurumu', value: 'kurum' },
         { label: 'Adliye', value: 'adliye' },
+        { label: 'Kolluk birimi (gözaltı yeri)', value: 'kolluk' },
       ],
       admin: { position: 'sidebar' },
     },

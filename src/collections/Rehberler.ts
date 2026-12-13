@@ -6,6 +6,7 @@ import {
   girisYapmis,
   kaynaklarAlani,
   onizlemeAdresi,
+  notionAlanlari,
   slugAlani,
   yayinKurallari,
   yayindaVeyaGiris,
@@ -25,6 +26,8 @@ export const REHBER_KATEGORILERI = [
   { label: 'Aile Hayatı ve İş Bölümü', value: 'aile-hayati' },
   { label: 'Dolandırıcılıktan Korunma', value: 'dolandiricilik' },
   { label: 'Tahliye ve Sonrası', value: 'tahliye-ve-sonrasi' },
+  { label: 'Hukuki Sözlük', value: 'hukuki-sozluk' },
+  { label: 'Belirsizlikle Yaşamak ve Destek', value: 'destek' },
 ]
 
 export const Rehberler: CollectionConfig = {
@@ -102,6 +105,22 @@ export const Rehberler: CollectionConfig = {
               labels: { singular: 'Madde', plural: 'Maddeler' },
               admin: { description: 'Sürükleyerek sıralayabilirsiniz.' },
               fields: [{ name: 'madde', label: 'Madde', type: 'textarea', required: true }],
+            },
+          ],
+        },
+        {
+          label: 'Sözlük',
+          description: 'Terim tablosu olan rehberler için (ör. AR-007). Sitede sözlük görünümünde gösterilir.',
+          fields: [
+            {
+              name: 'sozluk',
+              label: 'Terimler',
+              type: 'array',
+              labels: { singular: 'Terim', plural: 'Terimler' },
+              fields: [
+                { name: 'terim', label: 'Terim', type: 'text', required: true },
+                { name: 'aciklama', label: 'Sade açıklama', type: 'textarea', required: true },
+              ],
             },
           ],
         },
@@ -226,10 +245,17 @@ export const Rehberler: CollectionConfig = {
       admin: { position: 'sidebar', description: 'Kartlarda görünür.' },
     },
     {
+      name: 'surum',
+      label: 'Sürüm',
+      type: 'text',
+      admin: { position: 'sidebar', description: 'Ör. 1.0 — içerik değiştikçe artırın.' },
+    },
+    {
       name: 'okumaSuresi',
       label: 'Okuma süresi (dk)',
       type: 'number',
       admin: { position: 'sidebar' },
     },
+    ...notionAlanlari,
   ],
 }

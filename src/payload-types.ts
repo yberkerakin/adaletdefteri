@@ -230,6 +230,11 @@ export interface Yazilar {
    * İşaretli en yeni yazı ana sayfanın manşetinde görünür.
    */
   oneCikan?: boolean | null;
+  /**
+   * Bu kayıt Notion’dan içe aktarıldıysa kaynak sayfanın kimliği.
+   */
+  notionId?: string | null;
+  notionGuncelleme?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -319,6 +324,13 @@ export interface Rehberler {
         id?: string | null;
       }[]
     | null;
+  sozluk?:
+    | {
+        terim: string;
+        aciklama: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Sayfada numaralı süreç şeması olarak gösterilir.
    */
@@ -388,12 +400,23 @@ export interface Rehberler {
     | 'kantin-para-esya'
     | 'aile-hayati'
     | 'dolandiricilik'
-    | 'tahliye-ve-sonrasi';
+    | 'tahliye-ve-sonrasi'
+    | 'hukuki-sozluk'
+    | 'destek';
   /**
    * Kartlarda görünür.
    */
   ozet?: string | null;
+  /**
+   * Ör. 1.0 — içerik değiştikçe artırın.
+   */
+  surum?: string | null;
   okumaSuresi?: number | null;
+  /**
+   * Bu kayıt Notion’dan içe aktarıldıysa kaynak sayfanın kimliği.
+   */
+  notionId?: string | null;
+  notionGuncelleme?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -418,7 +441,7 @@ export interface Kaynaklar {
   createdAt: string;
 }
 /**
- * Kampüsler, tekil ceza infaz kurumları ve adliyeler. Kampüs ile tekil kurum ayrı kayıttır; bir kurumun uygulaması kampüse genellenmez.
+ * Kampüsler, tekil ceza infaz kurumları, adliyeler ve gözaltı yerleri (kolluk birimleri). Kampüs ile tekil kurum, gözaltı yeri ile cezaevi ayrı kayıttır; bir kurumun uygulaması diğerine genellenmez.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "kurumlar".
@@ -508,7 +531,7 @@ export interface Kurumlar {
    * Boş bırakırsanız başlıktan otomatik oluşturulur. Örn. hayatimin-en-uzun-gunu
    */
   slug?: string | null;
-  tur: 'kampus' | 'kurum' | 'adliye';
+  tur: 'kampus' | 'kurum' | 'adliye' | 'kolluk';
   kampus?: (number | null) | Kurumlar;
   tekilKurumlar?: {
     docs?: (number | Kurumlar)[];
@@ -1010,6 +1033,8 @@ export interface YazilarSelect<T extends boolean = true> {
   okumaSuresi?: T;
   yazar?: T;
   oneCikan?: T;
+  notionId?: T;
+  notionGuncelleme?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1040,6 +1065,13 @@ export interface RehberlerSelect<T extends boolean = true> {
     | T
     | {
         madde?: T;
+        id?: T;
+      };
+  sozluk?:
+    | T
+    | {
+        terim?: T;
+        aciklama?: T;
         id?: T;
       };
   adimlar?:
@@ -1079,7 +1111,10 @@ export interface RehberlerSelect<T extends boolean = true> {
   slug?: T;
   kategori?: T;
   ozet?: T;
+  surum?: T;
   okumaSuresi?: T;
+  notionId?: T;
+  notionGuncelleme?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1402,6 +1437,14 @@ export interface SiteAyarlari {
   ilk24Rehber?: (number | null) | Rehberler;
   hafizaBaslik?: string | null;
   hafizaMetin?: string | null;
+  notion?: {
+    /**
+     * Notion bağlantısı veya sayfa kimliği. Ham (özel) günlükler sayfasını buraya YAZMAYIN.
+     */
+    gunlukler?: string | null;
+    rehberler?: string | null;
+    dusunce?: string | null;
+  };
   /**
    * Yalnızca yönetici değiştirebilir.
    */
@@ -1426,6 +1469,13 @@ export interface SiteAyarlariSelect<T extends boolean = true> {
   ilk24Rehber?: T;
   hafizaBaslik?: T;
   hafizaMetin?: T;
+  notion?:
+    | T
+    | {
+        gunlukler?: T;
+        rehberler?: T;
+        dusunce?: T;
+      };
   yayinKurallari?:
     | T
     | {

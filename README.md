@@ -33,6 +33,27 @@ Adalet Defteri'nin web sitesi ve yönetim paneli. Site, Figma'daki tasarım sist
 6. **Editoryal** sekmesinde özel notlarınızı yazın (sitede görünmez) ve yayın öncesi kontrol kutularını işaretleyin.
 7. Yazı otomatik olarak taslak kaydedilir. Sağ üstteki **önizleme** düğmesiyle sitede nasıl görüneceğine bakın, hazır olunca **Yayınla** deyin. Site birkaç saniye içinde güncellenir.
 
+### Notion'dan içe aktarma
+
+Yazılar Notion'da yazılır, siteye panel üzerinden **onayla** aktarılır:
+
+1. Notion'da **02 — Düzenlenmiş Günlükler**, **03 — Aile Rehberi** veya **05 — Düşünce ve Denemeler** altına yeni bir sayfa açın.
+   - Günlük başlığı: `003 — Başlık` · Rehber başlığı: `AR-009 — Başlık`
+   - İlk italik satırlar künye olarak okunur (ör. *Dışarıda Kalanlar — Günlük 003 · 12 Aralık 2026 · 50. Gün*).
+   - Sayfadaki ilk ayraçtan (`---`) ya da “Editoryal notlar — yayımlanmayacak” başlığından sonrası **siteye gitmez**; panelde özel notlara yazılır.
+   - Rehberlerde yapılacaklar kutuları → kontrol listesi, iki sütunlu tablo → sözlük, **Günlükten ders:** → aile deneyimi, **Kaynak:** / **Hukuki kaynak:** → kaynaklar olur.
+2. Panel → **Notion’dan içe aktar**: yeni ve Notion'da değişmiş sayfalar listelenir. **Önizle** ile sitede görünecek metni ve ayıklanan bölümleri görün, **Onayla** deyin.
+3. Yazı panelde **taslak** olarak açılır (yayındaki bir sayfa güncelleniyorsa yayındaki sürüm değişmez). Kontrol edip **Yayınla**'ya basın.
+
+**01 — Ham Günlükler (Özel)** hiçbir zaman okunmaz.
+
+#### Notion bağlantısını kurmak (bir kez)
+
+1. [notion.so/profile/integrations](https://www.notion.so/profile/integrations) → **Yeni entegrasyon** → tür **Internal**, çalışma alanı Adalet Defteri'nin bulunduğu alan. Yetki olarak yalnızca **İçerik okuma** yeterli.
+2. **Internal Integration Secret** anahtarını Vercel'de `NOTION_TOKEN` ortam değişkeni olarak ekleyin (Secret) ve yeniden yayınlayın.
+3. Notion'da 02, 03 ve 05 sayfalarının her birinde **⋯ → Bağlantılar** → entegrasyonu ekleyin. Ham günlükler sayfasını eklemeyin.
+4. Kaynak sayfalar değişirse: Panel → Site ayarları → Notion sekmesi.
+
 ### Roller
 
 - **Yönetici:** Her şey, kullanıcı ekleme ve yayın kuralları dahil.
@@ -59,17 +80,15 @@ Kuralları yalnızca yönetici kapatabilir.
 
 Bu kurulum küçük bir yayın için ücretsiz katmanlarla başlatılabilir. Fiyat ve limitleri kendi hesabınızda kontrol edin.
 
-1. **Kodu GitHub'a yükleyin:**
-   ```bash
-   gh repo create adalet-defteri --private --source=. --push
-   ```
+1. Kod GitHub'da: `yberkerakin/adaletdefteri`.
 2. **Veritabanı:** [neon.tech](https://neon.tech) üzerinde bir PostgreSQL veritabanı oluşturun ve bağlantı adresini kopyalayın.
 3. **Vercel:** [vercel.com](https://vercel.com) → *Add New Project* → GitHub deposunu seçin.
    - **Build Command:** `pnpm build:vercel`. Bu komut önce veritabanı tablolarını kurar (migration), sonra siteyi derler.
    - **Environment Variables:**
      - `DATABASE_URL`: Neon bağlantı adresi
      - `PAYLOAD_SECRET`: `openssl rand -hex 32` ile üretin
-     - `NEXT_PUBLIC_SERVER_URL`: ör. `https://adaletdefteri.org`
+     - `NEXT_PUBLIC_SERVER_URL`: ör. `https://adaletdefteri.org` (tür: **Config**; herkese açık bir değer)
+     - `NOTION_TOKEN`: Notion entegrasyon anahtarı (yukarıya bakın)
 4. **Görseller:** Vercel'de *Storage → Blob* oluşturup projeye bağlayın. `BLOB_READ_WRITE_TOKEN` otomatik eklenir ve yüklenen görseller orada saklanır.
 5. Yayına aldıktan sonra `https://alanadiniz/admin` adresine gidin ve **ilk (yönetici) hesabınızı oluşturun**.
 6. **Başlangıç içeriği (isteğe bağlı):** Bilgisayarınızda `.env` dosyasına Neon adresini yazıp `pnpm seed` çalıştırın.

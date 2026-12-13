@@ -172,3 +172,30 @@ export const kaynaklarAlani = (aciklama?: string): Field => ({
       'Bu içerikte dayanılan resmî sayfa, mevzuat, karar veya yayınlar. Listede yoksa “Yeni ekle” ile oluşturun.',
   },
 })
+
+/** Notion'dan içe aktarılan kayıtların eşleştirme alanları */
+export const notionAlanlari: Field[] = [
+  {
+    name: 'notionId',
+    label: 'Notion sayfası',
+    type: 'text',
+    index: true,
+    admin: {
+      position: 'sidebar',
+      readOnly: true,
+      description: 'Bu kayıt Notion’dan içe aktarıldıysa kaynak sayfanın kimliği.',
+      condition: (d) => Boolean(d?.notionId),
+    },
+  },
+  {
+    name: 'notionGuncelleme',
+    label: 'Notion’daki son düzenleme',
+    type: 'date',
+    admin: {
+      position: 'sidebar',
+      readOnly: true,
+      date: { pickerAppearance: 'dayAndTime' },
+      condition: (d) => Boolean(d?.notionId),
+    },
+  },
+]

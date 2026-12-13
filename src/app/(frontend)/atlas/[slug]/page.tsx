@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return k ? { title: k.ad } : {}
 }
 
-const turAdi = { kampus: 'Kampüs', kurum: 'Ceza infaz kurumu', adliye: 'Adliye' } as const
+const turAdi = { kampus: 'Kampüs', kurum: 'Ceza infaz kurumu', adliye: 'Adliye', kolluk: 'Gözaltı yeri (kolluk birimi)' } as const
 const dogrulamaAdi = { dogrulanmadi: 'Doğrulama bekliyor', kismen: 'Kısmen doğrulandı', dogrulandi: 'Doğrulandı' } as const
 
 function Satir({ ad, deger }: { ad: string; deger?: string | null }) {

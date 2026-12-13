@@ -8,7 +8,7 @@ import { Ikon } from '@/components/site/Ikon'
 import { kategoriAdi, RehberDurumu, RehberKarti } from '@/components/site/Kartlar'
 import { AltBaslik, Etiket, Not } from '@/components/site/Temel'
 import { ZenginMetin } from '@/components/site/ZenginMetin'
-import { liste, nesne, nesneler, tarih, tekil } from '@/lib/veri'
+import { liste, metinVarMi, nesne, nesneler, tarih, tekil } from '@/lib/veri'
 import type { Kaynaklar, Rehberler, Yazilar } from '@/payload-types'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -47,7 +47,7 @@ export default async function RehberSayfasi({ params }: Props) {
           <div className="etiketler" style={{ gap: 10 }}>
             <RehberDurumu r={r} />
             <span className="kunye">
-              {[r.sonDogrulama ? `Son doğrulama: ${tarih(r.sonDogrulama)}` : `Son güncelleme: ${tarih(r.updatedAt)}`, r.okumaSuresi && `${r.okumaSuresi} dk okuma`]
+              {[r.surum && `Sürüm ${r.surum}`, r.sonDogrulama ? `Son doğrulama: ${tarih(r.sonDogrulama)}` : `Son güncelleme: ${tarih(r.updatedAt)}`, r.okumaSuresi && `${r.okumaSuresi} dk okuma`]
                 .filter(Boolean)
                 .join(' · ')}
             </span>
@@ -91,9 +91,27 @@ export default async function RehberSayfasi({ params }: Props) {
             </section>
           )}
 
-          {((r.adimlar && r.adimlar.length > 0) || r.icerik) && (
+          {r.sozluk && r.sozluk.length > 0 && (
+            <section>
+              <AltBaslik ust={`${no()} · Sözlük`} baslik="Terimler ve sade açıklamaları" id="sozluk" />
+              <dl className="sozluk">
+                {r.sozluk.map((s, i) => (
+                  <div key={s.id || i} id={`terim-${i}`}>
+                    <dt>{s.terim}</dt>
+                    <dd>{s.aciklama}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {((r.adimlar && r.adimlar.length > 0) || metinVarMi(r.icerik)) && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <AltBaslik ust={`${no()} · Adım adım`} baslik="Süreç" id="surec" />
+              <AltBaslik
+                ust={`${no()} · ${r.adimlar && r.adimlar.length > 0 ? 'Adım adım' : 'Ayrıntılar'}`}
+                baslik={r.adimlar && r.adimlar.length > 0 ? 'Süreç' : 'Bilmeniz gerekenler'}
+                id="surec"
+              />
               {r.adimlar && r.adimlar.length > 0 && (
                 <ol className="surec">
                   {r.adimlar.map((a, i) => (

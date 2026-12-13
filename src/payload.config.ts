@@ -15,6 +15,7 @@ import { Rehberler } from './collections/Rehberler'
 import { Yazilar } from './collections/Yazilar'
 import { SiteAyarlari } from './globals/SiteAyarlari'
 import { zenginMetin } from './lib/editor'
+import { notionUcNoktalari } from './lib/notion/ucNoktalar'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -38,6 +39,13 @@ export default buildConfig({
         Icon: '/components/admin/Marka#Ikon',
       },
       beforeDashboard: ['/components/admin/Pano#Pano'],
+      afterNavLinks: ['/components/admin/NotionAktar#NotionMenuBaglantisi'],
+      views: {
+        notionAktar: {
+          Component: '/components/admin/NotionAktar#NotionAktar',
+          path: '/notion',
+        },
+      },
     },
   },
   i18n: {
@@ -46,6 +54,7 @@ export default buildConfig({
   },
   collections: [Yazilar, Sayfalar, Rehberler, Kurumlar, ...Hafiza, Kitaplar, Kaynaklar, Medya, Kullanicilar],
   globals: [SiteAyarlari],
+  endpoints: notionUcNoktalari,
   editor: zenginMetin,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

@@ -33,7 +33,7 @@ export function RehberKarti({ r }: { r: Rehberler }) {
   )
 }
 
-const kurumTurleri = { kampus: 'Kampüs', kurum: 'Ceza infaz kurumu', adliye: 'Adliye' } as const
+const kurumTurleri = { kampus: 'Kampüs', kurum: 'Ceza infaz kurumu', adliye: 'Adliye', kolluk: 'Gözaltı yeri (kolluk birimi)' } as const
 
 export function KurumKarti({ k }: { k: Kurumlar }) {
   const basliklar: [string, unknown][] = [

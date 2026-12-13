@@ -93,7 +93,7 @@ export async function YaziSayfasi({ yazi }: { yazi: Yazilar }) {
         )}
       </figure>
 
-      <div className="kap makale-govde">
+      <div className={`kap makale-govde${yanVar ? '' : ' makale-govde--tek'}`}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 32, minWidth: 0 }}>
           <ZenginMetin veri={yazi.icerik} />
           {yazi.editorNotu && <Not baslik="Editör notu">{yazi.editorNotu}</Not>}
@@ -136,7 +136,7 @@ export async function YaziSayfasi({ yazi }: { yazi: Yazilar }) {
               <div className="yan-grup">
                 <p className="etiket-baslik">Cezaevi Atlası</p>
                 {kurumlar.map((k) => (
-                  <YanBag key={k.id} href={`/atlas/${k.slug}`} baslik={k.ad} alt={[k.il, k.tur === 'kampus' ? 'kampüs' : k.tur === 'adliye' ? 'adliye' : 'kurum'].join(' · ')} />
+                  <YanBag key={k.id} href={`/atlas/${k.slug}`} baslik={k.ad} alt={[k.il, ({ kampus: 'kampüs', adliye: 'adliye', kolluk: 'gözaltı yeri', kurum: 'kurum' } as const)[k.tur]].join(' · ')} />
                 ))}
               </div>
             )}

@@ -138,3 +138,200 @@ html[data-theme='light'] {
   font-size: 18px;
   margin-right: 4px;
 }
+
+/* Kenar menüsü bağlantısı */
+.ad-menu-baglanti {
+  display: block;
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-top: 1px solid #d8d0c1;
+  color: #782e32;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ad-menu-baglanti:hover {
+  text-decoration: underline;
+}
+
+/* Notion'dan içe aktar */
+.ad-notion {
+  padding: 32px 0 80px;
+  max-width: 1100px;
+}
+.ad-notion__ozet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.ad-notion__ozet strong {
+  color: #782e32;
+  font-size: 20px;
+}
+.ad-notion__bilgi {
+  color: #655d54;
+  font-size: 14px;
+}
+.ad-notion__grup {
+  margin-top: 32px;
+}
+.ad-notion__grup > h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 30px;
+  border-top: 1px solid #242424;
+  padding-top: 12px;
+  margin: 0 0 12px;
+}
+.ad-notion__satir {
+  background: #fffdf8;
+  border: 1px solid #d8d0c1;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+}
+.ad-notion__satir--yeni,
+.ad-notion__satir--degisti {
+  border-left: 3px solid #782e32;
+}
+.ad-notion__satir-ust {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ad-notion__baslik {
+  display: block;
+  font-size: 17px;
+  margin: 6px 0 4px;
+}
+.ad-notion__kunye {
+  font-size: 13px;
+  color: #655d54;
+}
+.ad-notion__kunye a {
+  color: #782e32;
+}
+.ad-notion__durum {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid #242424;
+}
+.ad-notion__durum--yeni,
+.ad-notion__durum--degisti {
+  background: #f1e4e1;
+  border-color: #782e32;
+  color: #782e32;
+}
+.ad-notion__durum--guncel {
+  border: 1px dashed #a49b8e;
+  color: #655d54;
+}
+.ad-notion__dugmeler {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.ad-notion__dugme {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 2px;
+  border: 1px solid #782e32;
+  background: #782e32;
+  color: #f8f5ed;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ad-notion__dugme:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.ad-notion__dugme--ikincil {
+  background: none;
+  color: #242424;
+  border-color: #242424;
+}
+.ad-notion__onizleme {
+  margin-top: 16px;
+  border-top: 1px solid #d8d0c1;
+  padding-top: 16px;
+}
+.ad-notion__alanlar {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.ad-notion__alanlar dt {
+  color: #655d54;
+}
+.ad-notion__alanlar dd {
+  margin: 0;
+}
+.ad-notion__uyarilar {
+  background: #f1e4e1;
+  padding: 10px 10px 10px 28px;
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.ad-notion__metinler {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+.ad-notion__metinler h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #655d54;
+  margin: 0 0 8px;
+}
+.ad-notion__metinler pre {
+  white-space: pre-wrap;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 14px;
+  line-height: 1.55;
+  max-height: 420px;
+  overflow: auto;
+  background: #f8f5ed;
+  border: 1px solid #d8d0c1;
+  padding: 12px 14px;
+  margin: 0;
+}
+.ad-notion__hata {
+  color: #782e32;
+  background: #f1e4e1;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.ad-notion__basari {
+  background: #efe9dc;
+  border-left: 3px solid #242424;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.ad-notion__basari a {
+  color: #782e32;
+  font-weight: 600;
+}
+.ad-notion__kurulum {
+  background: #fffdf8;
+  border: 1px solid #242424;
+  padding: 20px 24px;
+  max-width: 820px;
+}
+.ad-notion__kurulum li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.ad-notion__kurulum a {
+  color: #782e32;
+}
