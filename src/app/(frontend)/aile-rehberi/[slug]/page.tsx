@@ -221,7 +221,7 @@ export default async function RehberSayfasi({ params }: Props) {
               <span className="ust-etiket" style={{ color: 'var(--murekkep-2)', fontSize: 11 }}>
                 Hata mı gördünüz?
               </span>
-              <Link className="kunye" style={{ color: 'var(--bordo)' }} href="/hakkimizda/duzeltme-politikasi">
+              <Link className="kunye" style={{ color: 'var(--bordo)' }} href="/hakkimizda/yayin-ilkeleri">
                 Düzeltme politikası
               </Link>
             </div>

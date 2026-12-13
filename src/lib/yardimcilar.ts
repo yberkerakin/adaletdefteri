@@ -146,7 +146,7 @@ export function siteYolu(koleksiyon: string, doc: Record<string, unknown> | null
     case 'kisiler':
       return `/hafiza/${slug}`
     case 'sayfalar':
-      return `/hakkimizda/${slug}`
+      return slug === 'hakkimizda' ? '/hakkimizda' : `/hakkimizda/${slug}`
     case 'kitaplar':
       return `/kaynaklar/kitaplik#${slug}`
     default:

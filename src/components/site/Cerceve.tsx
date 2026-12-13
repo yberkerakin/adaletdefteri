@@ -37,7 +37,7 @@ export async function Ust() {
             <BugununTarihi />
           </span>
           <nav aria-label="Yardımcı menü">
-            <Link href="/hakkimizda/manifesto">Hakkımızda</Link>
+            <Link href="/hakkimizda">Hakkımızda</Link>
             <Link href="/hakkimizda/yayin-ilkeleri">Yayın İlkeleri</Link>
             <Link href="/hakkimizda/iletisim">İletişim</Link>
             <Link href="/arama" aria-label="Sitede ara">
@@ -80,7 +80,7 @@ export async function Ust() {
                     {m.etiket}
                   </Link>
                 ))}
-                <Link href="/hakkimizda/manifesto">Hakkımızda</Link>
+                <Link href="/hakkimizda">Hakkımızda</Link>
                 <Link className="dugme dugme--birincil" href="/aile-rehberi">
                   Aile Rehberi
                 </Link>
@@ -117,7 +117,7 @@ export async function Alt() {
           <div className="alt__sutun">
             <h2>Hakkımızda</h2>
             {sayfalar.map((s) => (
-              <Link key={s.id} href={`/hakkimizda/${s.slug}`}>
+              <Link key={s.id} href={s.slug === 'hakkimizda' ? '/hakkimizda' : `/hakkimizda/${s.slug}`}>
                 {s.baslik}
               </Link>
             ))}

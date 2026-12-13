@@ -293,7 +293,7 @@ export default async function KurumSayfasi({ params }: Props) {
               Bir bilgi hatalı mı?
             </p>
             <p className="kunye">Düzeltmeler görünür biçimde yayımlanır. Lütfen kişisel veya dava bilgisi göndermeyin.</p>
-            <Dugme href="/hakkimizda/duzeltme-politikasi" tur="metin">
+            <Dugme href="/hakkimizda/yayin-ilkeleri" tur="metin">
               Düzeltme politikası
             </Dugme>
           </div>

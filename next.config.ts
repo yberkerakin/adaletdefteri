@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/hakkimizda/manifesto', destination: '/hakkimizda', permanent: false },
+      { source: '/hakkimizda/duzeltme-politikasi', destination: '/hakkimizda/yayin-ilkeleri', permanent: false },
+      { source: '/yayin-ilkeleri', destination: '/hakkimizda/yayin-ilkeleri', permanent: true },
+      { source: '/iletisim', destination: '/hakkimizda/iletisim', permanent: true },
+    ]
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
