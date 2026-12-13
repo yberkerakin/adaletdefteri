@@ -26,13 +26,26 @@ import { XBaglantisi } from './globals/XBaglantisi'
  * panelin “Notion’dan içe aktar” gibi işlemleri çalışır.
  */
 const adres = (s?: string) => (s ? (s.startsWith('http') ? s : `https://${s}`).replace(/\/+$/, '') : '')
+// Alan adının www'li ve www'siz hâli birlikte kabul edilir (panel hangisinden açılırsa açılsın)
+const ikizAdres = (a?: string) => {
+  if (!a) return undefined
+  try {
+    const u = new URL(a)
+    u.hostname = u.hostname.startsWith('www.') ? u.hostname.slice(4) : `www.${u.hostname}`
+    return u.origin
+  } catch {
+    return undefined
+  }
+}
+
 const guvenilirAdresler = [
   adres(process.env.NEXT_PUBLIC_SERVER_URL),
+  ikizAdres(adres(process.env.NEXT_PUBLIC_SERVER_URL)),
   adres(process.env.VERCEL_PROJECT_PRODUCTION_URL),
   adres(process.env.VERCEL_URL),
   adres(process.env.VERCEL_BRANCH_URL),
   'http://localhost:3000',
-].filter(Boolean)
+].filter((a): a is string => Boolean(a))
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
