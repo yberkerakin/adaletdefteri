@@ -137,7 +137,10 @@ export async function Alt() {
         </div>
         <div className="alt__dip">
           <span>© {new Date().getFullYear()} Adalet Defteri · Kuruluş: 7 Aralık 2026</span>
-          <span>İçerikler genel bilgilendirme amaçlıdır; hukuki danışmanlığın yerini almaz.</span>
+          <span>
+            İçerikler genel bilgilendirme amaçlıdır; hukuki danışmanlığın yerini almaz. ·{' '}
+            <a href="/rss.xml">RSS: Yazılar</a> · <a href="/aile-rehberi/rss.xml">RSS: Aile Rehberi</a>
+          </span>
         </div>
       </div>
     </footer>

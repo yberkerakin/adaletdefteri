@@ -54,6 +54,13 @@ Yazılar Notion'da yazılır, siteye panel üzerinden **onayla** aktarılır:
 3. Notion'da 02, 03 ve 05 sayfalarının her birinde **⋯ → Bağlantılar** → entegrasyonu ekleyin. Ham günlükler sayfasını eklemeyin.
 4. Kaynak sayfalar değişirse: Panel → Site ayarları → Notion sekmesi.
 
+### RSS akışları
+
+- `/rss.xml` — günlükler ve Düşünce yazıları (son 30 yazı, tam metin)
+- `/aile-rehberi/rss.xml` — yeni ve güncellenen Aile Rehberi sayfaları
+
+Yalnızca yayımlanmış içerik akışa girer; taslaklar ve özel notlar hiçbir zaman görünmez. Akış adresleri sayfa başlığında da duyurulur, bu yüzden okuyucular yalnızca site adresini (`adaletdefteri.org`) girerek de abone olabilir.
+
 ### Roller
 
 - **Yönetici:** Her şey, kullanıcı ekleme ve yayın kuralları dahil.

@@ -19,6 +19,14 @@ export const metadata: Metadata = {
   description:
     'Mahpus yakınları için ücretsiz aile rehberi, cezaevi atlası ve Türkiye’nin mahpusluk tarihi üzerine bağımsız bir dijital yayın.',
   icons: { icon: '/favicon.svg' },
+  alternates: {
+    types: {
+      'application/rss+xml': [
+        { url: '/rss.xml', title: 'Adalet Defteri — Yazılar' },
+        { url: '/aile-rehberi/rss.xml', title: 'Adalet Defteri — Aile Rehberi' },
+      ],
+    },
+  },
 }
 
 export const revalidate = 3600
