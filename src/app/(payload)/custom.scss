@@ -335,3 +335,121 @@ html[data-theme='light'] {
 .ad-notion__kurulum a {
   color: #782e32;
 }
+
+/* X'te makale */
+.ad-x {
+  border-top: 1px solid #d8d0c1;
+  padding-top: 16px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.ad-x--genis {
+  border-top: 0;
+  max-width: 760px;
+  font-size: 15px;
+}
+.ad-x__baslik {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #782e32;
+  margin-bottom: 8px;
+}
+.ad-x__metin {
+  color: #655d54;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ad-x__dugme {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 2px;
+  border: 1px solid #782e32;
+  background: #782e32;
+  color: #f8f5ed !important;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 4px 8px 4px 0;
+}
+.ad-x__dugme:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ad-x__dugme--ikincil {
+  background: none;
+  color: #242424 !important;
+  border-color: #242424;
+}
+.ad-x__dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.ad-x__bilgi {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 4px 10px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.ad-x__bilgi dt {
+  color: #655d54;
+}
+.ad-x__bilgi dd {
+  margin: 0;
+  word-break: break-word;
+}
+.ad-x__onizleme {
+  white-space: pre-wrap;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.5;
+  max-height: 320px;
+  overflow: auto;
+  background: #fffdf8;
+  border: 1px solid #d8d0c1;
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+}
+.ad-x__onay {
+  background: #f1e4e1;
+  border-left: 3px solid #782e32;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ad-x__uyari {
+  color: #782e32;
+  font-size: 13px;
+}
+.ad-x__hata {
+  color: #782e32;
+  background: #f1e4e1;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.ad-x__basari {
+  background: #efe9dc;
+  border-left: 3px solid #242424;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.ad-x__basari a,
+.ad-x__uyari a {
+  color: #782e32;
+  font-weight: 600;
+}
+.ad-x__kapat {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: #655d54;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}

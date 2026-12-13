@@ -78,6 +78,7 @@ export interface Config {
     kaynaklar: Kaynaklar;
     medya: Medya;
     kullanicilar: Kullanicilar;
+    'x-paylasimlari': XPaylasimlari;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -104,6 +105,7 @@ export interface Config {
     kaynaklar: KaynaklarSelect<false> | KaynaklarSelect<true>;
     medya: MedyaSelect<false> | MedyaSelect<true>;
     kullanicilar: KullanicilarSelect<false> | KullanicilarSelect<true>;
+    'x-paylasimlari': XPaylasimlariSelect<false> | XPaylasimlariSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -116,9 +118,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-ayarlari': SiteAyarlari;
+    'x-baglantisi': XBaglantisi;
   };
   globalsSelect: {
     'site-ayarlari': SiteAyarlariSelect<false> | SiteAyarlariSelect<true>;
+    'x-baglantisi': XBaglantisiSelect<false> | XBaglantisiSelect<true>;
   };
   locale: null;
   widgets: {
@@ -801,6 +805,26 @@ export interface Davalar {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Onaylanarak X’te makale olarak yayımlanan kayıtlar. Bir makaleyi X’ten sildiyseniz ve yeniden yayımlamak istiyorsanız buradaki satırı silin.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "x-paylasimlari".
+ */
+export interface XPaylasimlari {
+  id: number;
+  baslik?: string | null;
+  koleksiyon?: ('yazilar' | 'kisiler') | null;
+  kayitId?: number | null;
+  durum?: ('yayimlandi' | 'hata') | null;
+  baglanti?: string | null;
+  makaleId?: string | null;
+  gonderiId?: string | null;
+  hata?: string | null;
+  onaylayan?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -959,6 +983,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'kullanicilar';
         value: number | Kullanicilar;
+      } | null)
+    | ({
+        relationTo: 'x-paylasimlari';
+        value: number | XPaylasimlari;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1351,6 +1379,23 @@ export interface KullanicilarSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "x-paylasimlari_select".
+ */
+export interface XPaylasimlariSelect<T extends boolean = true> {
+  baslik?: T;
+  koleksiyon?: T;
+  kayitId?: T;
+  durum?: T;
+  baglanti?: T;
+  makaleId?: T;
+  gonderiId?: T;
+  hata?: T;
+  onaylayan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -1456,6 +1501,23 @@ export interface SiteAyarlari {
   createdAt?: string | null;
 }
 /**
+ * Onayladığınız yazıların X’te makale olarak yayımlanacağı hesap.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "x-baglantisi".
+ */
+export interface XBaglantisi {
+  id: number;
+  kullaniciAdi?: string | null;
+  kullaniciId?: string | null;
+  erisim?: string | null;
+  yenileme?: string | null;
+  sonKullanma?: string | null;
+  baglanmaTarihi?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-ayarlari_select".
  */
@@ -1482,6 +1544,21 @@ export interface SiteAyarlariSelect<T extends boolean = true> {
         rehberHukukcuOnayi?: T;
         kisiKaynakZorunlu?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "x-baglantisi_select".
+ */
+export interface XBaglantisiSelect<T extends boolean = true> {
+  kullaniciAdi?: T;
+  kullaniciId?: T;
+  erisim?: T;
+  yenileme?: T;
+  sonKullanma?: T;
+  baglanmaTarihi?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

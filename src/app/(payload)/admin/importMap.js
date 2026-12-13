@@ -23,6 +23,8 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { XPaylasim as XPaylasim_b5b7ada13c8d33631f4fcc6b887dd1a8 } from '../../../components/admin/XPaylasim'
+import { XBaglantiDurumu as XBaglantiDurumu_455f1ec856ebebf827591d9c198550b0 } from '../../../components/admin/XBaglantiDurumu'
 import { Ikon as Ikon_631af7c18889bd5685c96363916e2475 } from '../../../components/admin/Marka'
 import { Logo as Logo_631af7c18889bd5685c96363916e2475 } from '../../../components/admin/Marka'
 import { NotionMenuBaglantisi as NotionMenuBaglantisi_7a5699357698eb7b2d8d58645a296116 } from '../../../components/admin/NotionAktar'
@@ -58,6 +60,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/admin/XPaylasim#XPaylasim": XPaylasim_b5b7ada13c8d33631f4fcc6b887dd1a8,
+  "/components/admin/XBaglantiDurumu#XBaglantiDurumu": XBaglantiDurumu_455f1ec856ebebf827591d9c198550b0,
   "/components/admin/Marka#Ikon": Ikon_631af7c18889bd5685c96363916e2475,
   "/components/admin/Marka#Logo": Logo_631af7c18889bd5685c96363916e2475,
   "/components/admin/NotionAktar#NotionMenuBaglantisi": NotionMenuBaglantisi_7a5699357698eb7b2d8d58645a296116,

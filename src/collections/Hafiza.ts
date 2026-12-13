@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 import { zenginMetin } from '../lib/editor'
+import { xAlanlari } from '../lib/x/alanlar'
 import {
   editorVeUstu,
   girisYapmis,
@@ -154,6 +155,7 @@ export const Kisiler: CollectionConfig = {
       type: 'text',
       admin: { position: 'sidebar', description: 'Ör. “İki Ayrı Dünya, Aynı Dört Duvar”' },
     },
+    ...xAlanlari,
   ],
 }
 

@@ -16,6 +16,9 @@ import { Yazilar } from './collections/Yazilar'
 import { SiteAyarlari } from './globals/SiteAyarlari'
 import { zenginMetin } from './lib/editor'
 import { notionUcNoktalari } from './lib/notion/ucNoktalar'
+import { XPaylasimlari } from './lib/x/alanlar'
+import { xUcNoktalari } from './lib/x/ucNoktalar'
+import { XBaglantisi } from './globals/XBaglantisi'
 
 /**
  * Çerezle giriş yapılmış panelden gelen POST isteklerini kabul edeceğimiz adresler.
@@ -67,9 +70,9 @@ export default buildConfig({
     supportedLanguages: { tr },
     fallbackLanguage: 'tr',
   },
-  collections: [Yazilar, Sayfalar, Rehberler, Kurumlar, ...Hafiza, Kitaplar, Kaynaklar, Medya, Kullanicilar],
-  globals: [SiteAyarlari],
-  endpoints: notionUcNoktalari,
+  collections: [Yazilar, Sayfalar, Rehberler, Kurumlar, ...Hafiza, Kitaplar, Kaynaklar, Medya, Kullanicilar, XPaylasimlari],
+  globals: [SiteAyarlari, XBaglantisi],
+  endpoints: [...notionUcNoktalari, ...xUcNoktalari],
   editor: zenginMetin,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

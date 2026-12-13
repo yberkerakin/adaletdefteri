@@ -83,6 +83,30 @@ Kuralları yalnızca yönetici kapatabilir.
 
 ---
 
+## X’te makale olarak yayımlama (onaylı)
+
+Yayımlanmış bir yazıyı veya Hafıza kişi kaydını X hesabında **tam metin makale (X Article)** olarak yayımlar. Hiçbir şey kendiliğinden gönderilmez; her makale yönetici ya da editörün iki adımlı onayından geçer.
+
+**Kurulum (bir kez):**
+
+1. developer.x.com’da bir uygulama oluşturun. *User authentication settings*:
+   - App permissions: **Read and write**
+   - Type of App: **Web App, Automated App or Bot** (confidential client)
+   - Callback URI: `https://adaletdefteri.org/api/x/geri-donus` (`NEXT_PUBLIC_SERVER_URL` ile birebir aynı olmalı)
+   - Website URL: `https://adaletdefteri.org`
+2. *Keys and tokens* bölümündeki **OAuth 2.0 Client ID** ve **Client Secret** değerlerini Vercel’e ekleyin (tür: Secret):
+   `X_CLIENT_ID`, `X_CLIENT_SECRET`. Ardından yeniden deploy edin.
+3. X API kullandıkça ödemeli (kredi) çalışır; geliştirici hesabına kredi yükleyin. Makale (Articles) özelliği için hesabın X Premium olması gerekebilir.
+4. Panel → Yönetim → **X bağlantısı** → “X hesabını bağla”. Erişim anahtarları veritabanında şifreli (AES-256-GCM, `PAYLOAD_SECRET`’ten türetilen anahtarla) saklanır; panelden ve API’den okunamaz.
+
+**Kullanım:** Yazılar ve Hafıza → Kişiler kayıtlarının sağ kenar çubuğunda **“X’te makale”** bölümü vardır.
+“X önizlemesini aç” → metni kontrol edin → “X’te makale olarak yayımla” → “Onaylıyorum, yayımla”.
+
+- Yalnızca **yayımlanmış** sürüm gönderilir; taslaklar ve özel notlar asla gitmez.
+- Her makalenin sonunda sitedeki kaynağa bağlantı yer alır.
+- Aynı kayıt ikinci kez yayımlanamaz; tüm gönderimler (başarılı/hatalı) **X paylaşımları** kaydında tutulur.
+- Sınır: yaklaşık 10.000 karakter. Daha uzun metinler önizlemede uyarı verir ve gönderilmez.
+
 ## Yayına alma (önerilen: Vercel + Neon)
 
 Bu kurulum küçük bir yayın için ücretsiz katmanlarla başlatılabilir. Fiyat ve limitleri kendi hesabınızda kontrol edin.

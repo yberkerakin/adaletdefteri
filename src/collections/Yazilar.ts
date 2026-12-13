@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { zenginMetin } from '../lib/editor'
+import { xAlanlari } from '../lib/x/alanlar'
 import {
   editorVeUstu,
   girisYapmis,
@@ -211,5 +212,6 @@ export const Yazilar: CollectionConfig = {
       admin: { position: 'sidebar', description: 'İşaretli en yeni yazı ana sayfanın manşetinde görünür.' },
     },
     ...notionAlanlari,
+    ...xAlanlari,
   ],
 }
